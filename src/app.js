@@ -1,9 +1,10 @@
 import express from "express"
+import {router} from "./routes.js"
 
-const app = express()
+export const app = express()
+app.use(express.json())
+app.use("/api/events", router)
 
 app.get("/", (req, res) => {
     res.send("Hello me")
 })
-
-export default app
