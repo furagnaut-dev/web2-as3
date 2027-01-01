@@ -22,3 +22,8 @@ export async function update(id, title, city, date, cap) {
      WHERE id = $5 RETURNING *`, [title, city, date, cap, id])
     return resultPut.rows[0]
 }
+
+export async function del(id) {
+    const result = await pool.query(`DELETE FROM events WHERE id = $1 RETURNING *`, [id])
+    return result.rows[0]
+}
