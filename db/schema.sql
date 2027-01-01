@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS events;
+CREATE TABLE events (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title TEXT NOT NULL,
+    city TEXT NOT NULL,
+    date DATE NOT NULL,
+    capacity INT CHECK (capacity > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
