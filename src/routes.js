@@ -1,23 +1,15 @@
 import express from "express"
-import { findAll, getEvent } from "./controller.js"
+import { deleteEvent, findAll, getEvent, patchEvent, postEvent, putEvent } from "./controller.js"
 
 export const router = express.Router()
 
 router.get("/", findAll)
 router.get("/:id", getEvent)
 
-router.post("/events/api/:id", (req, res) => {
-    res.send(`created and stuff ${req}`)
-})
+router.post("/", postEvent)
 
-router.put("/events/api/:id", (req, res) => {
-    res.send(`replaced and stuff ${req}`)
-})
+router.put("/:id", putEvent)
 
-router.patch("/events/api/:id", (req, res) => {
-    res.send(`changed fields and stuff ${req}`)
-})
+router.patch("/:id", patchEvent)
 
-router.delete("/events/api/:id", (req, res) => {
-    res.send(`deleted ${req}`)
-})
+router.delete("/:id", deleteEvent)
